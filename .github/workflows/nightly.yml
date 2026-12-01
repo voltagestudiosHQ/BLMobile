@@ -81,6 +81,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Checkout release commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.bump-version.outputs.commit }}
+
       - name: Download release APKs
         uses: actions/download-artifact@v7
         with:
@@ -95,15 +100,46 @@ jobs:
           VERSION_NAME: ${{ needs.bump-version.outputs.version_name }}
           TARGET_COMMIT: ${{ needs.bump-version.outputs.commit }}
         run: |
-          shopt -s nullglob
-          apks=(dist/*.apk)
-          if [ "${#apks[@]}" -eq 0 ]; then
-            echo "No APKs were downloaded from the release build." >&2
-            exit 1
-          fi
-          gh release create "nightly-${VERSION_CODE}" "${apks[@]}" \
-            --title "${VERSION_NAME}" \
-            --notes "Automated nightly build." \
-            --prerelease \
-            --latest=false \
-            --target "${TARGET_COMMIT}"
+          python3 - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+
+          apks = sorted(path for path in Path("dist").glob("*.apk") if path.is_file() and path.stat().st_size > 0)
+          if not apks:
+              print("No APKs were downloaded from the release build; skipping release.")
+              raise SystemExit(0)
+
+          tag = f"nightly-{os.environ['VERSION_CODE']}"
+          repo = os.environ["GITHUB_REPOSITORY"]
+          existing_release = subprocess.run(
+              ["gh", "release", "view", tag, "--repo", repo],
+              stdout=subprocess.DEVNULL,
+              stderr=subprocess.DEVNULL,
+              check=False,
+          )
+          if existing_release.returncode == 0:
+              print(f"Release {tag} already exists; skipping.")
+              raise SystemExit(0)
+
+          subprocess.run(
+              [
+                  "gh",
+                  "release",
+                  "create",
+                  tag,
+                  *(str(apk) for apk in apks),
+                  "--repo",
+                  repo,
+                  "--title",
+                  os.environ["VERSION_NAME"],
+                  "--notes",
+                  "Automated nightly build.",
+                  "--prerelease",
+                  "--latest=false",
+                  "--target",
+                  os.environ["TARGET_COMMIT"],
+              ],
+              check=True,
+          )
+          PY
