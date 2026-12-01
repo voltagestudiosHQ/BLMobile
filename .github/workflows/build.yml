@@ -11,9 +11,7 @@ on:
         required: false
         type: string
     secrets:
-      KEY_PASSWORD:
-        required: false
-      STORE_PASSWORD:
+      PASSWORD:
         required: false
       OAUTH_CLIENT_ID:
         required: false
@@ -30,8 +28,8 @@ jobs:
       fail-fast: false
 
     env:
-      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-      STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+      KEY_PASSWORD: ${{ secrets.PASSWORD }}
+      STORE_PASSWORD: ${{ secrets.PASSWORD }}
       OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
       CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
 
