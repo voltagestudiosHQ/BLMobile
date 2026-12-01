@@ -3,17 +3,17 @@
 [![Nightly Release](https://github.com/voltagestudiosHQ/BLMobile/actions/workflows/nightly.yml/badge.svg)](https://github.com/voltagestudiosHQ/BLMobile/actions/workflows/nightly.yml)
 
 > [!IMPORTANT]
-> Bedroom Launcher is an unofficial modified version of [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2). It is maintained separately from Zalith Launcher 2, LeviLaunchroid, and PojavLauncher.
+> BedroomLauncher is an unofficial modified version of [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2). It is maintained separately from Zalith Launcher 2, LeviLaunchroid, and PojavLauncher.
 
-**Bedroom Launcher** = Minecraft Java on your phone, but prettier.
+**BedroomLauncher** = Minecraft Java on your phone, but prettier.
 
 We took PojavLauncher’s engine, slapped on a clean Material 3 UI, and made it actually fun to use. Java works right now. Bedrock support is coming later via LeviLaunchroid so you can play both worlds from one app.
 
-**Play nice:** Use Bedroom Launcher with Mojang’s EULA in mind. You need to own Minecraft to play. We also include a **Dev Mode** toggle that bypasses some restrictions for testing/modding — use it responsibly and only with accounts you own.
+**Play nice:** Use BedroomLauncher with Mojang’s EULA in mind. You need to own Minecraft to play. We also include a **Dev Mode** toggle that bypasses some restrictions for testing/modding — use it responsibly and only with accounts you own.
 
 Official website coming soon.
 
-Heads up: If you find a “Bedroom Launcher” site that isn’t linked here, it’s fake. We don’t run ads or sketchy mirrors. Stay safe!
+Heads up: If you find a “BedroomLauncher” site that isn’t linked here, it’s fake. We don’t run ads or sketchy mirrors. Stay safe!
 
 ## ✨ What works now
 
